@@ -1,0 +1,221 @@
+/* navbar.component.css */
+
+/* Gradient Background */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+/* Brand Styling */
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.05);
+}
+
+.brand-icon {
+  font-size: 1.8rem;
+  animation: pulse 2s infinite;
+}
+
+.brand-text {
+  background: linear-gradient(45deg, #fff, #e3f2fd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Navigation Links */
+.nav-link-modern {
+  position: relative;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  margin: 0 4px;
+  padding: 0.5rem 1rem !important;
+}
+
+.nav-link-modern:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.nav-link-modern::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(45deg, #fff, #e3f2fd);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-link-modern.active::after,
+.nav-link-modern:hover::after {
+  width: 80%;
+}
+
+.nav-link-modern.active {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Search Form */
+.search-form {
+  width: 300px;
+  transition: width 0.3s ease;
+}
+
+.search-form:focus-within {
+  width: 350px;
+}
+
+.search-input {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 0 25px 25px 0;
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  background-color: white;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.input-group-text {
+  border-radius: 25px 0 0 25px;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.search-form:focus-within .input-group-text {
+  background-color: white !important;
+}
+
+/* User Menu Button */
+.user-menu-btn {
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.user-menu-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Dropdown Menu */
+.user-dropdown {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+.user-dropdown .dropdown-item {
+  padding: 0.7rem 1.2rem;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  margin: 0.2rem;
+}
+
+.user-dropdown .dropdown-item:hover {
+  background-color: rgba(102, 126, 234, 0.1);
+  transform: translateX(5px);
+}
+
+/* Notification Button */
+.notification-btn {
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.notification-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: scale(1.1);
+}
+
+.notification-badge {
+  font-size: 0.65rem;
+  animation: bounce 1s infinite;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .search-form {
+    width: 100%;
+    margin: 1rem 0;
+  }
+  
+  .search-form:focus-within {
+    width: 100%;
+  }
+  
+  .navbar-nav {
+    text-align: center;
+  }
+  
+  .nav-link-modern {
+    margin: 0.2rem 0;
+  }
+}
+
+/* Animations */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  40%, 43% {
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  90% {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+/* Smooth scrollbar for dropdown */
+.dropdown-menu {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.dropdown-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb {
+  background-color: rgba(102, 126, 234, 0.3);
+  border-radius: 10px;
+}
+
+.dropdown-menu::-webkit-scrollbar-track {
+  background-color: transparent;
+}

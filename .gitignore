@@ -1,0 +1,92 @@
+# =========================
+# Visual Studio / .NET Core
+# =========================
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Roslyn cache
+*.ide/
+
+# Visual Studio profiler
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+# Visual Studio cache
+*.ncb
+*.opendb
+*.VC.db
+*.VC.VC.opendb
+
+# Others
+*.dbmdl
+*.bak
+*.backup
+*.BLOB
+*.pdb
+
+# DotCover
+.idea/
+*.dotCover
+
+# =========================
+# Angular / Node
+# =========================
+node_modules/
+dist/
+tmp/
+temp/
+coverage/
+.npm/
+.npmrc
+package-lock.json
+
+# Angular cache
+.angular/
+.angular/cache/
+
+# Environment files (⚠️ garder local, pas en git)
+src/environments/environment.ts
+src/environments/environment.prod.ts
+
+# =========================
+# Rider / VSCode
+# =========================
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# =========================
+# System files
+# =========================
+*.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# =========================
+# Logs & Dumps
+# =========================
+*.log
+*.tlog
+*.dmp

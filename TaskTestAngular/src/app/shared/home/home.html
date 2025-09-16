@@ -1,0 +1,109 @@
+<!-- home.component.html -->
+<div class="home-container">
+  <!-- Carrousel -->
+  <div class="carousel-container">
+    <div class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button 
+          *ngFor="let item of carouselItems; let i = index" 
+          type="button" 
+          [class.active]="i === currentSlide"
+          (click)="goToSlide(i)"
+          [attr.aria-label]="'Slide ' + (i + 1)">
+        </button>
+      </div>
+      
+      <div class="carousel-inner">
+        <div 
+          *ngFor="let item of carouselItems; let i = index" 
+          class="carousel-item" 
+          [class.active]="i === currentSlide"
+          @carouselAnimation
+        >
+          <img [src]="item.image" class="d-block w-100" [alt]="item.title">
+          <div class="carousel-caption d-none d-md-block">
+            <h2>{{ item.title }}</h2>
+            <p>{{ item.description }}</p>
+            <a [routerLink]="item.buttonLink" class="btn btn-primary">{{ item.buttonText }}</a>
+          </div>
+        </div>
+      </div>
+      
+      <button class="carousel-control-prev" type="button" (click)="onPrevClick()">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" (click)="onNextClick()">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Section fonctionnalités -->
+  <div class="container features-section mt-5">
+    <h2 class="text-center mb-5">Fonctionnalités principales</h2>
+    <div class="row">
+      <div class="col-md-4 feature-card">
+        <div class="card h-100">
+          <div class="card-body text-center">
+            <i class="fas fa-tasks fa-3x mb-3"></i>
+            <h5 class="card-title">Gestion des tâches</h5>
+            <p class="card-text">Créez, organisez et suivez l'avancement de toutes vos tâches en un seul endroit.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 feature-card">
+        <div class="card h-100">
+          <div class="card-body text-center">
+            <i class="fas fa-users fa-3x mb-3"></i>
+            <h5 class="card-title">Équipes</h5>
+            <p class="card-text">Collaborez avec votre équipe et assignez des tâches aux membres.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 feature-card">
+        <div class="card h-100">
+          <div class="card-body text-center">
+            <i class="fas fa-chart-line fa-3x mb-3"></i>
+            <h5 class="card-title">Analytiques</h5>
+            <p class="card-text">Visualisez votre productivité avec des graphiques et statistiques détaillés.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section témoignages -->
+  <div class="testimonials-section py-5 mt-5">
+    <div class="container">
+      <h2 class="text-center mb-5">Ce que disent nos utilisateurs</h2>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="testimonial-card p-4">
+            <div class="d-flex align-items-center mb-3">
+              <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="User" class="rounded-circle me-3" width="60">
+              <div>
+                <h5 class="mb-0">Marie Dupont</h5>
+                <p class="text-muted mb-0">Chef de projet</p>
+              </div>
+            </div>
+            <p class="mb-0">"TaskManage a révolutionné la façon dont notre équipe travaille. Nous avons augmenté notre productivité de 40% depuis son adoption."</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="testimonial-card p-4">
+            <div class="d-flex align-items-center mb-3">
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="rounded-circle me-3" width="60">
+              <div>
+                <h5 class="mb-0">Thomas Martin</h5>
+                <p class="text-muted mb-0">Développeur freelance</p>
+              </div>
+            </div>
+            <p class="mb-0">"La simplicité d'utilisation et les fonctionnalités avancées font de TaskManage mon outil de gestion de tâches préféré."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
